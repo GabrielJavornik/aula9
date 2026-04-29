@@ -137,7 +137,7 @@ form.addEventListener('submit', async (event) => {
     if (!response.ok) {
       const errorText = typeof data === 'string'
         ? data
-        : data.errors?.join(' ') || data.message || 'Erro ao enviar cadastro.';
+        : data.errors?.join(' ') || data.error || data.message || 'Erro ao enviar cadastro.';
 
       throw new Error(errorText);
     }
@@ -151,8 +151,11 @@ form.addEventListener('submit', async (event) => {
     setMessage(text, 'success');
     form.reset();
   } catch (error) {
-    const offlineMessage = 'A API do professor esta fora ou bloqueou a conexao. Tente novamente mais tarde.';
-    setMessage(offlineMessage, 'error-message');
+    const message = error.message === 'Failed to fetch'
+      ? 'A conexao com a API foi bloqueada ou falhou. Tente novamente mais tarde.'
+      : `A API respondeu: ${error.message}`;
+
+    setMessage(message, 'error-message');
   } finally {
     submitButton.disabled = false;
   }
