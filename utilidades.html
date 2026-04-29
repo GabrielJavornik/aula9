@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Perfil - Aula 9</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Aula 9</a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="cadastro.html">Cadastro</a>
+      <a href="cep.html">Consultar CEP</a>
+      <a class="active" href="utilidades.html">Meu Perfil</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="page-heading">
+      <p class="eyebrow">Exercicio C</p>
+      <h1 id="saudacao">Meu Perfil</h1>
+      <p>Mini app com armazenamento local e APIs do navegador.</p>
+    </section>
+
+    <section class="panel form-panel">
+      <div class="field">
+        <label for="perfilNome">Nome e sobrenome</label>
+        <input id="perfilNome" name="perfilNome" type="text" autocomplete="name" placeholder="Digite seu nome completo">
+        <small class="error" id="perfilErro"></small>
+      </div>
+      <button id="salvarPerfil" class="primary-button" type="button">Salvar perfil</button>
+    </section>
+
+    <section class="tools-grid" aria-label="APIs do navegador">
+      <article class="panel tool">
+        <h2>Localizacao</h2>
+        <p id="localizacaoTexto">Latitude e longitude aparecem depois da permissao.</p>
+        <button id="buscarLocalizacao" class="secondary-button" type="button">Mostrar localizacao</button>
+      </article>
+
+      <article class="panel tool">
+        <h2>Notificacao</h2>
+        <p id="notificacaoTexto">Envie uma mensagem de boas-vindas pelo navegador.</p>
+        <button id="enviarNotificacao" class="secondary-button" type="button">Enviar notificacao</button>
+      </article>
+
+      <article class="panel tool">
+        <h2>Tela cheia</h2>
+        <p id="telaCheiaTexto">Ative o modo tela cheia para esta pagina.</p>
+        <button id="alternarTelaCheia" class="secondary-button" type="button">Alternar tela cheia</button>
+      </article>
+
+      <article class="panel tool">
+        <h2>Bateria</h2>
+        <p id="bateriaTexto">Clique para consultar o nivel da bateria.</p>
+        <button id="consultarBateria" class="secondary-button" type="button">Exibir bateria</button>
+      </article>
+    </section>
+  </main>
+
+  <script src="assets/js/utilidades.js"></script>
+</body>
+</html>

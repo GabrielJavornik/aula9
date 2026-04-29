@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consulta de CEP - Aula 9</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Aula 9</a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="cadastro.html">Cadastro</a>
+      <a class="active" href="cep.html">Consultar CEP</a>
+      <a href="utilidades.html">Meu Perfil</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="page-heading">
+      <p class="eyebrow">Exercicio B</p>
+      <h1>Consultar CEP</h1>
+      <p>Digite um CEP com 8 numeros para buscar o endereco usando a BrasilAPI.</p>
+    </section>
+
+    <form id="cepForm" class="panel search-panel" novalidate>
+      <div class="field search-field">
+        <label for="cepBusca">CEP</label>
+        <input id="cepBusca" name="cepBusca" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000">
+        <small class="error" id="cepBuscaErro"></small>
+      </div>
+      <button class="primary-button" type="submit">Buscar</button>
+    </form>
+
+    <div id="mensagemCep" class="message" role="status" aria-live="polite"></div>
+
+    <section id="resultadoCep" class="panel result-panel hidden" aria-label="Resultado da consulta">
+      <h2>Endereco encontrado</h2>
+      <dl class="data-list">
+        <div>
+          <dt>CEP</dt>
+          <dd id="resCep">-</dd>
+        </div>
+        <div>
+          <dt>Logradouro</dt>
+          <dd id="resLogradouro">-</dd>
+        </div>
+        <div>
+          <dt>Bairro</dt>
+          <dd id="resBairro">-</dd>
+        </div>
+        <div>
+          <dt>Cidade</dt>
+          <dd id="resCidade">-</dd>
+        </div>
+        <div>
+          <dt>UF</dt>
+          <dd id="resUf">-</dd>
+        </div>
+        <div>
+          <dt>Servico</dt>
+          <dd id="resServico">-</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <script src="assets/js/cep.js"></script>
+</body>
+</html>
